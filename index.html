@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Car Detailing</title>
+
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+(function(){
+    emailjs.init("YOUR_PUBLIC_KEY");
+})();
+</script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+section {
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.services div {
+    background: white;
+    padding: 20px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+input, select, textarea, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button {
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #333;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Elite Car Detailing</h1>
+    <p>Professional Mobile Car Wash & Detailing</p>
+</header>
+
+<section>
+    <h2>Our Services</h2>
+    <div class="services">
+        <div>Basic Wash – Exterior wash & tire shine</div>
+        <div>Interior + Exterior Detail</div>
+        <div>Premium Detail – Deep clean & paint care</div>
+    </div>
+</section>
+
+<section>
+    <h2>Book an Appointment</h2>
+
+    <form id="bookingForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+
+        <select name="service" required>
+            <option value="">Select Service</option>
+            <option>Basic Wash</option>
+            <option>Interior + Exterior Detail</option>
+            <option>Premium Detail</option>
+        </select>
+
+        <input type="date" name="date" required>
+        <input type="time" name="time" required>
+
+        <textarea name="message" placeholder="Car type or extra info"></textarea>
+
+        <button type="submit">Book Now</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Elite Car Detailing</p>
+</footer>
+
+<script>
+// Initialize EmailJS with your PUBLIC KEY
+(function () {
+  emailjs.init("ZbtE2RsKMeSFsgUQR");
+})();
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm(
+        "service_jhzzr5b",
+        "template_mwmqx4v", 
+        this
+    ).then(
+        function() {
+            alert("Booking sent successfully! We will contact you soon.");
+        },
+        function(error) {
+            alert("Failed to send booking. Try again.");
+        }
+    );
+});
+</script>
+
+</body>
+</html>
